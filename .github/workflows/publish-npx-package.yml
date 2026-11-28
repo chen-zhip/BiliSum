@@ -79,6 +79,9 @@ jobs:
       - name: Verify version files are synced
         run: python scripts/bump_version.py --check
 
+      - name: Install npx CLI dependencies
+        run: npm ci --prefix packages/npx --no-audit --fund=false
+
       - name: Validate npx package
         run: npm run npx:test
 

@@ -10,6 +10,12 @@ const extraResources = [
     to: "cli",
     filter: ["**/*", "!test/**", "!runtime/**", "!package-lock.json", "!*.tgz"]
   },
+  {
+    // electron-builder skips node_modules at the root of a copied directory.
+    from: "../../packages/npx/node_modules",
+    to: "cli/node_modules",
+    filter: ["**/*", "!.bin/**", "!.package-lock.json"]
+  },
   process.platform === "win32"
     ? {
         from: "../../apps/desktop/build/icon.ico",
